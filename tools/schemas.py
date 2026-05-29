@@ -38,13 +38,19 @@ class FilterByTagsInput(BaseModel):
 
 
 class CountRowsInput(BaseModel):
-    """Input schema for the count_rows tool."""
+    """Input schema for the count_rows tool.
+
+    Call with no arguments to get the total row count of the entire dataset.
+    Optionally provide intent and/or category to count only matching rows.
+    """
 
     intent: str | None = Field(
-        default=None, description="Optional intent filter"
+        default=None,
+        description="Optional intent filter. Omit to count all intents.",
     )
     category: str | None = Field(
-        default=None, description="Optional category filter"
+        default=None,
+        description="Optional category filter. Omit to count all categories.",
     )
 
 

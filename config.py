@@ -78,4 +78,5 @@ def get_llm() -> ChatOpenAI:
         api_key=settings.nebius_api_key,
         base_url=settings.nebius_base_url,
         model=settings.nebius_model,
+        temperature=0,
     )

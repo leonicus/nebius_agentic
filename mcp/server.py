@@ -50,9 +50,9 @@ def filter_by_category(category: str) -> str:
 
 @mcp.tool()
 def count_rows(intent: str | None = None, category: str | None = None) -> str:
-    """Count rows in the dataset with optional intent and/or category filters.
+    """Count the number of rows in the dataset. Call with no arguments to get the total row count.
 
-    Returns the total count of matching rows.
+    Optionally filter by intent and/or category to count only matching rows.
     """
     args: dict[str, str] = {}
     if intent is not None:

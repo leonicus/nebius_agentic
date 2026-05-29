@@ -141,7 +141,7 @@ def filter_by_tags(tags: list[str], match_all: bool = False) -> str:
 def count_rows(
     intent: str | None = None, category: str | None = None
 ) -> str:
-    """Count rows in the dataset, optionally filtered by intent and/or category."""
+    """Count the number of rows in the dataset. Call with no arguments to get the total row count. Optionally filter by intent and/or category to count only matching rows."""
     try:
         df = get_dataframe()
 
