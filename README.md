@@ -46,7 +46,6 @@ An intelligent, conversational data analyst agent built with **LangGraph** that 
                  └──────────────────────────────────────────────┘
 ```
 
-For a detailed architecture breakdown, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ---
 
@@ -302,53 +301,3 @@ Configuration is managed via environment variables and the [`config.py`](config.
 
 ---
 
-## 🧠 Design Decisions
-
-- **ReAct over Plan-and-Execute**: The ReAct (Reasoning + Acting) pattern was chosen because it naturally supports multi-step tool chaining while maintaining transparency — each reasoning step is visible in the CLI output. Plan-and-execute would add complexity without clear benefit for dataset analysis queries.
-
-- **String-based tool returns**: All tools return formatted strings rather than structured objects. This design choice optimizes for LLM consumption — the agent can directly include tool outputs in its reasoning without serialization overhead, and the outputs are human-readable in the CLI.
-
-- **Separate profile extraction**: User profile facts are extracted via a dedicated LLM call rather than being embedded in the main agent loop. This separation of concerns keeps the agent's system prompt focused on data analysis while allowing profile building to happen transparently.
-
-- **LLM-based query routing**: The router uses an LLM call rather than keyword matching or a classifier model. While this adds latency, it provides more accurate classification of ambiguous queries and naturally handles the nuance between structured data questions and out-of-scope requests.
-
-- **SQLite for all persistence**: Both conversation checkpoints and user profiles use the same SQLite database file. This simplifies deployment (single file to back up) and avoids the operational overhead of PostgreSQL while meeting the persistence-across-restarts requirement.
-
-- **Pandas over SQL**: The dataset is loaded into a pandas DataFrame rather than being stored in a database. At ~27K rows, the dataset fits comfortably in memory, and pandas provides more flexible querying capabilities for the diverse tool operations needed.
-
----
-
-## 📁 Project Structure
-
-```
-Assignment3/
-├── main.py                  # CLI entry point
-├── config.py                # Settings (Nebius API, DB path, model config)
-├── requirements.txt         # Dependencies
-├── .env.example             # Environment variable template
-├── ARCHITECTURE.md          # Detailed architecture document
-├── README.md                # This file
-├── agent/
-│   ├── __init__.py          # Exports build_graph, extract_and_store_profile
-│   ├── state.py             # AgentState (MessagesState + query_type, iteration_count, user_id)
-│   ├── router.py            # Query router (structured / unstructured / out_of_scope)
-│   ├── nodes.py             # Agent node, tool node, out_of_scope, fallback
-│   ├── graph.py             # LangGraph StateGraph construction
-│   └── profile_extractor.py # LLM-based user fact extraction
-├── tools/
-│   ├── __init__.py          # Exports get_all_tools()
-│   ├── schemas.py           # Pydantic input schemas for all tools
-│   ├── structured_tools.py  # 9 @tool functions for dataset analysis
-│   └── recommender.py       # Query recommender tool (Bonus B)
-├── data/
-│   ├── __init__.py
-│   └── loader.py            # HuggingFace dataset loader → pandas DataFrame
-├── memory/
-│   ├── __init__.py          # Exports get_checkpointer, get_profile_store
-│   ├── checkpointer.py      # SqliteSaver for LangGraph checkpoints
-│   └── user_profile.py      # SQLite-backed user profile store
-└── mcp/
-    ├── __init__.py
-    └── server.py            # FastMCP server exposing 8 tools
-```
-  
