@@ -15,7 +15,7 @@ An intelligent, conversational data analyst agent built with **LangGraph** that 
 | **Conversation Memory** | SQLite-backed checkpointer preserves full conversation history per session |
 | **User Profiles** | LLM-extracted facts (name, preferences, interests) stored per user across sessions |
 | **MCP Server** | FastMCP server exposes 8 dataset tools for use with Claude Desktop or any MCP client |
-| **Nebius AI Studio** | Uses `meta-llama/Meta-Llama-3.1-70B-Instruct` via the Nebius OpenAI-compatible API |
+| **Nebius AI Studio** | Uses `meta-llama/Llama-3.3-70B-Instruct` via the Nebius OpenAI-compatible API |
 
 ---
 
@@ -295,7 +295,7 @@ Configuration is managed via environment variables and the [`config.py`](config.
 |----------|---------|-------------|
 | `NEBIUS_API_KEY` | *(required)* | API key for Nebius AI Studio |
 | `NEBIUS_BASE_URL` | `https://api.studio.nebius.com/v1` | Nebius API endpoint |
-| `NEBIUS_MODEL` | `meta-llama/Meta-Llama-3.1-70B-Instruct` | LLM model identifier |
+| `NEBIUS_MODEL` | `meta-llama/Llama-3.3-70B-Instruct` | LLM model identifier |
 | `DATABASE_PATH` | `data/agent.db` | SQLite database path (relative to project root) |
 | `MAX_ITERATIONS` | `12` | Maximum ReAct loop iterations before forced stop |
 | `DATASET_NAME` | `bitext/Bitext-customer-support-llm-chatbot-training-dataset` | HuggingFace dataset identifier |

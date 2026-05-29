@@ -68,7 +68,7 @@ python main.py --session user42   # resume or create session "user42"
 
 - Reads `NEBIUS_API_KEY` from environment variable.
 - Defines Nebius-compatible OpenAI endpoint URL.
-- Defines model name (e.g., `meta-llama/Meta-Llama-3.1-70B-Instruct`).
+- Defines model name (e.g., `meta-llama/Llama-3.3-70B-Instruct`).
 - Constants: `MAX_ITERATIONS = 12`, `DB_PATH`, `DATASET_NAME`.
 
 ### 2.3 [`agent/graph.py`](agent/graph.py)
@@ -562,7 +562,7 @@ import os
 # Nebius / OpenAI-compatible settings
 NEBIUS_API_KEY = os.environ["NEBIUS_API_KEY"]
 NEBIUS_API_BASE = "https://api.studio.nebius.com/v1/"
-MODEL_NAME = "meta-llama/Meta-Llama-3.1-70B-Instruct"
+MODEL_NAME = "meta-llama/Llama-3.3-70B-Instruct"
 
 # Agent settings
 MAX_ITERATIONS = 12

@@ -48,7 +48,7 @@ The Assignment 3 implementation was reviewed against the grading rubric and gene
 
 | Requirement | Status | Implementation |
 |---|---|---|
-| Nebius Token Factory models | ✅ Met | `meta-llama/Meta-Llama-3.1-70B-Instruct` via Nebius API |
+| Nebius Token Factory models | ✅ Met | `meta-llama/Llama-3.3-70B-Instruct` via Nebius API |
 | `requirements.txt` with versions | ✅ Met | 10 dependencies with version constraints |
 | README with setup/usage/architecture | ✅ Met | Comprehensive README with all sections |
 | Type hints | ✅ Met | Consistent throughout all modules |

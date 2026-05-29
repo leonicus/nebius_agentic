@@ -38,7 +38,7 @@ class Settings(BaseSettings):
 
     nebius_api_key: str
     nebius_base_url: str = "https://api.studio.nebius.com/v1"
-    nebius_model: str = "meta-llama/Meta-Llama-3.1-70B-Instruct"
+    nebius_model: str = "meta-llama/Llama-3.3-70B-Instruct"
     database_path: str = "data/agent.db"
     max_iterations: int = 12
     dataset_name: str = (
